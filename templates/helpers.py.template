@@ -1,0 +1,41 @@
+"""
+Helper functions template for interview tasks
+Copy this to your Django project and customize as needed
+"""
+from django.contrib.auth.models import User
+
+
+def create_test_users():
+    """Create standard test users for interview tasks"""
+    users = []
+
+    # Create admin user
+    admin, created = User.objects.get_or_create(
+        username='admin',
+        defaults={
+            'email': 'admin@example.com',
+            'is_staff': True,
+            'is_superuser': True,
+        }
+    )
+    if created:
+        admin.set_password('admin123')
+        admin.save()
+    users.append(admin)
+
+    # Create regular test users
+    for i in range(1, 3):
+        user, created = User.objects.get_or_create(
+            username=f'user{i}',
+            defaults={
+                'email': f'user{i}@example.com',
+                'first_name': f'Test',
+                'last_name': f'User{i}',
+            }
+        )
+        if created:
+            user.set_password('password123')
+            user.save()
+        users.append(user)
+
+    return users
